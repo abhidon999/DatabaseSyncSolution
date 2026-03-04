@@ -1,0 +1,57 @@
+{
+  "SyncTables": [
+
+    {
+      "SyncName": "L3_TO_L2_MILL_DATA",
+
+      "Direction": "ORA_TO_SQL",
+
+      "SourceSystem": "L3_ORACLE",
+      "DestinationSystem": "L2_SQL",
+
+      "SourceTable": "T_MILL_L3L2",
+      "DestinationTable": "T_MILL_L3L2",
+
+      "KeyColumn": "TML_COIL_NO",
+
+      "SelectQuery": "SELECT TML_DATE, TML_COIL_NO, TML_GRADE FROM T_MILL_L3L2 WHERE NVL(SYNC_STATUS,'PENDING') <> 'SUCCESS'",
+
+      "InsertQuery": "IF NOT EXISTS (SELECT 1 FROM T_MILL_L3L2 WHERE TML_COIL_NO=@TML_COIL_NO) INSERT INTO T_MILL_L3L2 (TML_DATE,TML_COIL_NO,TML_GRADE) VALUES (@TML_DATE,@TML_COIL_NO,@TML_GRADE)"
+    },
+
+
+
+    {
+      "SyncName": "L2_TO_L3_MILL_RESULT",
+
+      "Direction": "SQL_TO_ORA",
+
+      "SourceSystem": "L2_SQL",
+      "DestinationSystem": "L3_ORACLE",
+
+      "SourceTable": "T_MILL_L2L3",
+      "DestinationTable": "T_MILL_L2L3",
+
+      "KeyColumn": "TMLL_COIL_NUMBER",
+
+      "SelectQuery": "SELECT tmll_exit_thickness_from_agc, tmll_exit_length_from_agc, TMLL_DATE, TMLL_COIL_NUMBER FROM T_MILL_L2L3 WHERE ISNULL(SYNC_STATUS,'PENDING') <> 'SUCCESS'",
+
+      "MergeQuery": "MERGE INTO T_MILL_L2L3 t USING (SELECT :TMLL_COIL_NUMBER AS TMLL_COIL_NUMBER FROM dual) s ON (t.TMLL_COIL_NUMBER=s.TMLL_COIL_NUMBER) WHEN NOT MATCHED THEN INSERT (tmll_exit_thickness_from_agc, tmll_exit_length_from_agc, TMLL_DATE, TMLL_COIL_NUMBER) VALUES (:tmll_exit_thickness_from_agc, :tmll_exit_length_from_agc,:TMLL_DATE,:TMLL_COIL_NUMBER)"
+    },
+
+    {
+      "syncName": "ROLLINGPLAN_SYNC",
+      "direction": "SQL_TO_ORA",
+
+      "sourceTable": "ROLLINGPLAN",
+      "destinationTable": "ROLLINGPLAN",
+
+      "keyColumn": "AUTOID",
+
+      "selectQuery": "SELECT AUTOID,COILNO FROM ROLLINGPLAN",
+
+      "insertQuery": "INSERT INTO ROLLINGPLAN(AUTOID,COILNO) VALUES(@AUTOID,@COILNO)"
+    }
+
+  ]
+}

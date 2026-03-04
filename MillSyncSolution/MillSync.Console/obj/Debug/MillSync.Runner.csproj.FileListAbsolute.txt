@@ -1,0 +1,16 @@
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Console.exe.config
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Console.exe
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Console.pdb
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Core.dll
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\Oracle.ManagedDataAccess.dll
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Core.pdb
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\MillSync.Core.dll.config
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\obj\Debug\MillSync.Runner.csprojAssemblyReference.cache
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\obj\Debug\MillSync.Runner.csproj.CoreCompileInputs.cache
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\obj\Debug\MillSync.Runner.csproj.CopyComplete
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\obj\Debug\MillSync.Console.exe
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\obj\Debug\MillSync.Console.pdb
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\Newtonsoft.Json.dll
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\Newtonsoft.Json.xml
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\Config\sync-config.json
+C:\Abhishek_Projects\MillSyncSolution\MillSync.Console\bin\Debug\Config\status-queries.json
